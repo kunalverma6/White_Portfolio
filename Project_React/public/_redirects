@@ -1,0 +1,3 @@
+# SPA fallback — ALL routes including /dashboard serve index.html
+# Cloudflare Pages then lets React handle the routing client-side
+/*    /index.html   200

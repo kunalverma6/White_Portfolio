@@ -1,0 +1,17 @@
+name                 = "kunal-portfolio-api"
+main                 = "worker/index.js"
+compatibility_date   = "2025-09-01"
+compatibility_flags  = ["nodejs_compat"]
+
+# ── D1 Database binding ──────────────────────────────────────
+# Your DB ID is from the wrangler output you shared
+[[d1_databases]]
+binding       = "DB"
+database_name = "portfolio-db"
+database_id   = "e92cf5d7-0670-4419-a81f-9cd5874eafee"
+
+# ── Secrets ──────────────────────────────────────────────────
+# Run this command ONCE after deploying:
+#   npx wrangler secret put DASH_KEY
+# When prompted, type your chosen dashboard password and press Enter
+# Use the same password in your .env as VITE_DASHBOARD_PASSWORD

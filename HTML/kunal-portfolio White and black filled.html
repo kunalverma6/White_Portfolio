@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Kunal Verma — Full Stack Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --white:   #f7f7f4;
+  --off:     #eeede8;
+  --paper:   #e8e7e1;
+  --black:   #0d0d0d;
+  --ink:     #1a1a1a;
+  --gray-7:  #2e2e2e;
+  --gray-5:  #555555;
+  --gray-4:  #888888;
+  --gray-3:  #bbbbbb;
+  --gray-1:  #dddddd;
+  --font-disp: 'Bebas Neue', sans-serif;
+  --font-ser:  'Cormorant Garamond', serif;
+  --font-mono: 'DM Mono', monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--white);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.65;
+  cursor: none;
+  overflow-x: hidden;
+}
+
+/* noise grain */
+body::after {
+  content:''; position:fixed; inset:0; pointer-events:none; z-index:9000;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+}
+
+/* CURSOR */
+.cur { width:10px; height:10px; background:var(--black); border-radius:50%;
+  position:fixed; top:0; left:0; pointer-events:none; z-index:9999;
+  transform:translate(-50%,-50%); transition:transform .15s, background .2s; }
+.cur-ring { width:32px; height:32px; border:1px solid rgba(13,13,13,.3);
+  border-radius:50%; position:fixed; top:0; left:0; pointer-events:none;
+  z-index:9998; transform:translate(-50%,-50%);
+  transition:transform .45s cubic-bezier(.23,1,.32,1); }
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width:2px; }
+::-webkit-scrollbar-track { background:var(--off); }
+::-webkit-scrollbar-thumb { background:var(--gray-3); }
+
+/* ─── NAV ─────────────────────────────── */
+nav {
+  position:fixed; top:0; left:0; right:0; z-index:500;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:22px 56px;
+  background:rgba(247,247,244,.92);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(0,0,0,.07);
+}
+.nav-logo {
+  font-family:var(--font-disp); font-size:20px; letter-spacing:4px;
+  color:var(--black); text-decoration:none;
+}
+.nav-badge {
+  font-size:9px; letter-spacing:1.5px; text-transform:uppercase;
+  background:var(--black); color:var(--white);
+  padding:3px 8px; margin-left:12px; vertical-align:middle;
+}
+.nav-links { display:flex; gap:36px; list-style:none; }
+.nav-links a {
+  font-size:10px; letter-spacing:2.5px; text-transform:uppercase;
+  color:var(--gray-5); text-decoration:none; transition:color .2s;
+  position:relative;
+}
+.nav-links a::after {
+  content:''; position:absolute; bottom:-4px; left:0;
+  width:0; height:1px; background:var(--black); transition:width .3s;
+}
+.nav-links a:hover { color:var(--black); }
+.nav-links a:hover::after { width:100%; }
+
+/* ─── HERO ─────────────────────────────── */
+#hero {
+  min-height:100vh; padding:0 56px;
+  display:flex; flex-direction:column; justify-content:center;
+  position:relative; overflow:hidden;
+  background:var(--white);
+}
+.hero-rule {
+  position:absolute; top:0; bottom:0; left:56px;
+  width:1px; background:rgba(0,0,0,.06); pointer-events:none;
+}
+.hero-rule2 {
+  position:absolute; top:0; bottom:0; right:56px;
+  width:1px; background:rgba(0,0,0,.06); pointer-events:none;
+}
+.hero-eyebrow {
+  font-size:10px; letter-spacing:4px; text-transform:uppercase;
+  color:var(--gray-4); margin-bottom:28px;
+  display:flex; align-items:center; gap:14px;
+}
+.hero-eyebrow::before {
+  content:''; display:block; width:36px; height:1px; background:var(--gray-3);
+}
+.hero-cert-pill {
+  display:inline-flex; align-items:center; gap:8px;
+  border:1px solid var(--gray-1); padding:6px 14px;
+  font-size:9px; letter-spacing:2px; text-transform:uppercase;
+  color:var(--gray-5); margin-bottom:28px;
+}
+.hero-cert-pill::before {
+  content:'★'; color:var(--gray-5); font-size:10px;
+}
+.hero-name {
+  font-family:var(--font-disp);
+  font-size:clamp(72px,11vw,160px);
+  line-height:.9; letter-spacing:3px;
+  color:var(--black); margin-bottom:6px;
+}
+.hero-name span {
+  display:block; color:transparent;
+  -webkit-text-stroke:1px rgba(0,0,0,.18);
+}
+.hero-title {
+  font-family:var(--font-ser); font-style:italic;
+  font-size:clamp(16px,2vw,24px);
+  color:var(--gray-5); margin:28px 0 44px;
+  max-width:480px; line-height:1.5;
+}
+.hero-cta { display:flex; gap:16px; }
+.btn-dark {
+  font-family:var(--font-mono); font-size:10px; letter-spacing:3px;
+  text-transform:uppercase; background:var(--black); color:var(--white);
+  border:1px solid var(--black); padding:14px 32px;
+  text-decoration:none; cursor:none; transition:background .2s, transform .2s;
+  display:inline-block;
+}
+.btn-dark:hover { background:var(--gray-7); transform:translateY(-2px); }
+.btn-light {
+  font-family:var(--font-mono); font-size:10px; letter-spacing:3px;
+  text-transform:uppercase; background:transparent; color:var(--black);
+  border:1px solid rgba(0,0,0,.2); padding:14px 32px;
+  text-decoration:none; cursor:none; transition:border-color .2s, transform .2s;
+  display:inline-block;
+}
+.btn-light:hover { border-color:var(--black); transform:translateY(-2px); }
+
+.hero-aside {
+  position:absolute; right:100px; top:50%;
+  transform:translateY(-50%);
+  display:flex; flex-direction:column; gap:24px; align-items:flex-end;
+}
+.hero-contact-item {
+  font-size:10px; letter-spacing:1.5px; color:var(--gray-4);
+  text-decoration:none; transition:color .2s;
+  display:flex; align-items:center; gap:8px;
+}
+.hero-contact-item:hover { color:var(--black); }
+.hero-contact-item .icon { font-size:12px; }
+
+.hero-scroll {
+  position:absolute; bottom:44px; left:56px;
+  font-size:9px; letter-spacing:3px; text-transform:uppercase;
+  color:var(--gray-4); display:flex; align-items:center; gap:12px;
+}
+.hero-scroll::after {
+  content:''; width:48px; height:1px; background:var(--gray-3);
+  display:block; animation:scrollPulse 2s ease-in-out infinite;
+}
+@keyframes scrollPulse {
+  0%,100% { transform:scaleX(0.3); transform-origin:left; }
+  50% { transform:scaleX(1); }
+}
+
+/* BG GHOST TEXT */
+.hero-bg-text {
+  position:absolute; right:-30px; bottom:-40px;
+  font-family:var(--font-disp); font-size:300px; line-height:1;
+  color:rgba(0,0,0,.03); pointer-events:none; user-select:none;
+  letter-spacing:-10px;
+}
+
+/* ─── MARQUEE ─────────────────────────── */
+.marquee-wrap {
+  border-top:1px solid rgba(0,0,0,.08);
+  border-bottom:1px solid rgba(0,0,0,.08);
+  overflow:hidden; padding:16px 0;
+  background:var(--off);
+}
+.marquee-track {
+  display:flex; gap:64px; width:max-content;
+  animation:marquee 35s linear infinite;
+}
+.marquee-track span {
+  font-family:var(--font-disp); font-size:12px; letter-spacing:4px;
+  text-transform:uppercase; color:var(--gray-4); white-space:nowrap;
+}
+.marquee-track .dot { color:var(--gray-3); }
+@keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+/* ─── SECTION BASE ────────────────────── */
+section.wrap { padding:100px 56px; max-width:1280px; margin:0 auto; }
+
+.sec-header {
+  display:flex; align-items:center; gap:20px; margin-bottom:72px;
+}
+.sec-num {
+  font-family:var(--font-disp); font-size:11px; letter-spacing:2px;
+  color:var(--gray-3);
+}
+.sec-line { flex:1; height:1px; background:rgba(0,0,0,.08); }
+.sec-label {
+  font-size:9px; letter-spacing:4px; text-transform:uppercase; color:var(--gray-4);
+}
+
+/* ─── ABOUT ─────────────────────────── */
+#about { background:var(--white); }
+.about-grid { display:grid; grid-template-columns:1fr 1fr; gap:80px; }
+.about-h {
+  font-family:var(--font-disp); font-size:clamp(44px,5vw,70px);
+  line-height:.95; letter-spacing:2px; color:var(--black); margin-bottom:32px;
+}
+.about-h em {
+  font-family:var(--font-ser); font-style:italic;
+  color:var(--gray-5); display:block;
+}
+.about-p {
+  color:var(--gray-5); line-height:1.9; font-size:13px; margin-bottom:18px;
+}
+.about-p strong { color:var(--black); font-weight:500; }
+.about-summary-box {
+  border:1px solid rgba(0,0,0,.09); padding:28px;
+  background:var(--off); margin-top:8px;
+}
+.about-summary-box p {
+  font-family:var(--font-ser); font-size:15px; line-height:1.8;
+  color:var(--gray-7); font-style:italic;
+}
+
+.stats-grid { display:grid; grid-template-columns:1fr 1fr; gap:2px; background:rgba(0,0,0,.06); border:1px solid rgba(0,0,0,.06); }
+.stat-box {
+  background:var(--white); padding:32px 28px;
+}
+.stat-n {
+  font-family:var(--font-disp); font-size:56px; line-height:1; color:var(--black);
+}
+.stat-l {
+  font-size:9px; letter-spacing:3px; text-transform:uppercase;
+  color:var(--gray-4); margin-top:6px;
+}
+.cert-box {
+  margin-top:2px; background:var(--black); color:var(--white);
+  padding:24px 28px; display:flex; align-items:center; gap:16px;
+}
+.cert-box-icon { font-size:22px; }
+.cert-box-text { }
+.cert-box-title {
+  font-size:11px; letter-spacing:2px; text-transform:uppercase;
+  margin-bottom:4px;
+}
+.cert-box-sub { font-size:10px; letter-spacing:1px; color:var(--gray-3); }
+
+/* ─── SKILLS ────────────────────────── */
+#skills { background:var(--off); }
+.skills-grid {
+  display:grid; grid-template-columns:repeat(3,1fr);
+  gap:2px; background:rgba(0,0,0,.07);
+  border:1px solid rgba(0,0,0,.07);
+}
+.skill-card {
+  background:var(--white); padding:36px 30px;
+  position:relative; overflow:hidden;
+  transition:background .25s;
+}
+.skill-card:hover { background:var(--off); }
+.skill-card::after {
+  content:attr(data-i); position:absolute; top:12px; right:18px;
+  font-family:var(--font-disp); font-size:52px; color:rgba(0,0,0,.04);
+  line-height:1;
+}
+.skill-cat {
+  font-size:9px; letter-spacing:4px; text-transform:uppercase;
+  color:var(--gray-4); padding-bottom:14px;
+  border-bottom:1px solid rgba(0,0,0,.07); margin-bottom:18px;
+}
+.skill-tags { display:flex; flex-wrap:wrap; gap:7px; }
+.skill-tag {
+  font-size:10px; letter-spacing:.5px; color:var(--gray-7);
+  border:1px solid rgba(0,0,0,.1); padding:5px 11px;
+  transition:border-color .2s, background .2s;
+}
+.skill-tag:hover { border-color:var(--black); background:var(--black); color:var(--white); }
+
+/* ─── EXPERIENCE ───────────────────── */
+#experience { background:var(--white); }
+.exp-item {
+  display:grid; grid-template-columns:220px 1fr;
+  gap:56px; padding:52px 0;
+  border-bottom:1px solid rgba(0,0,0,.07);
+  transition:background .2s;
+}
+.exp-item:first-child { border-top:1px solid rgba(0,0,0,.07); }
+.exp-item:hover { background:rgba(0,0,0,.012); }
+.exp-y {
+  font-family:var(--font-disp); font-size:12px; letter-spacing:2px;
+  color:var(--gray-4); margin-bottom:6px;
+}
+.exp-co { font-size:10px; letter-spacing:2px; text-transform:uppercase; color:var(--gray-4); }
+.exp-current {
+  display:inline-block; font-size:9px; letter-spacing:1.5px;
+  text-transform:uppercase; background:var(--black); color:var(--white);
+  padding:2px 8px; margin-top:8px;
+}
+.exp-role {
+  font-family:var(--font-ser); font-size:22px; color:var(--black);
+  margin-bottom:14px; line-height:1.2;
+}
+.exp-desc { color:var(--gray-5); font-size:13px; line-height:1.85; margin-bottom:20px; }
+.exp-bullets { list-style:none; margin-bottom:20px; }
+.exp-bullets li {
+  color:var(--gray-5); font-size:12px; line-height:1.8; padding-left:16px;
+  position:relative; margin-bottom:4px;
+}
+.exp-bullets li::before {
+  content:'—'; position:absolute; left:0; color:var(--gray-3);
+}
+.exp-bullets li strong { color:var(--black); font-weight:500; }
+.exp-tags { display:flex; flex-wrap:wrap; gap:6px; }
+.exp-tag {
+  font-size:9px; letter-spacing:1.5px; text-transform:uppercase;
+  color:var(--gray-5); border:1px solid rgba(0,0,0,.1); padding:4px 9px;
+}
+
+/* ─── PROJECTS ─────────────────────── */
+#projects { background:var(--off); }
+.proj-grid {
+  display:grid; grid-template-columns:repeat(2,1fr);
+  gap:2px; background:rgba(0,0,0,.07);
+  border:1px solid rgba(0,0,0,.07);
+}
+.proj-card {
+  background:var(--white); padding:44px 40px;
+  position:relative; overflow:hidden;
+  transition:background .25s; cursor:none;
+}
+.proj-card:hover { background:var(--paper); }
+.proj-card.wide { grid-column:1/-1; display:grid; grid-template-columns:1fr auto; gap:40px; align-items:start; }
+.proj-num {
+  font-family:var(--font-disp); font-size:64px; line-height:1;
+  color:rgba(0,0,0,.05); margin-bottom:24px;
+}
+.proj-title {
+  font-family:var(--font-ser); font-size:24px; color:var(--black);
+  margin-bottom:14px; line-height:1.2; transition:color .2s;
+}
+.proj-card:hover .proj-title { color:var(--gray-7); }
+.proj-desc { color:var(--gray-5); font-size:12px; line-height:1.85; margin-bottom:22px; }
+.proj-stack { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:22px; }
+.proj-stack-tag {
+  font-size:9px; letter-spacing:1.5px; text-transform:uppercase;
+  color:var(--gray-5); border:1px solid rgba(0,0,0,.08); padding:3px 9px;
+}
+.proj-team {
+  font-size:9px; letter-spacing:2px; text-transform:uppercase;
+  color:var(--gray-4); margin-bottom:22px;
+}
+.proj-team span { color:var(--gray-7); }
+.proj-link {
+  font-size:9px; letter-spacing:3px; text-transform:uppercase;
+  color:var(--black); text-decoration:none;
+  display:inline-flex; align-items:center; gap:8px; transition:gap .2s;
+  border-bottom:1px solid rgba(0,0,0,.15); padding-bottom:2px;
+}
+.proj-link:hover { gap:16px; }
+.proj-link::after { content:'→'; }
+
+/* ─── EDUCATION ─────────────────────── */
+#education { background:var(--white); }
+.edu-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:2px; background:rgba(0,0,0,.07); border:1px solid rgba(0,0,0,.07); }
+.edu-card { background:var(--white); padding:40px 36px; transition:background .2s; }
+.edu-card:hover { background:var(--off); }
+.edu-degree { font-family:var(--font-ser); font-size:22px; color:var(--black); margin-bottom:10px; }
+.edu-school { font-size:11px; letter-spacing:2px; text-transform:uppercase; color:var(--gray-5); margin-bottom:8px; }
+.edu-year { font-family:var(--font-disp); font-size:13px; letter-spacing:2px; color:var(--gray-3); }
+
+/* ─── CONTACT ─────────────────────── */
+#contact { background:var(--off); text-align:center; padding-bottom:80px; }
+.contact-h {
+  font-family:var(--font-disp);
+  font-size:clamp(56px,9vw,120px);
+  line-height:.9; letter-spacing:2px; color:var(--black); margin-bottom:36px;
+}
+.contact-h span {
+  display:block; color:transparent;
+  -webkit-text-stroke:1px rgba(0,0,0,.2);
+}
+.contact-sub {
+  color:var(--gray-5); font-size:13px; max-width:380px;
+  margin:0 auto 44px; line-height:1.8;
+}
+.contact-email {
+  font-family:var(--font-ser); font-style:italic;
+  font-size:clamp(18px,2.2vw,26px);
+  color:var(--black); text-decoration:none;
+  border-bottom:1px solid rgba(0,0,0,.2); padding-bottom:4px;
+  transition:border-color .2s;
+}
+.contact-email:hover { border-color:var(--black); }
+.contact-links {
+  display:flex; justify-content:center; gap:36px; margin-top:56px;
+  flex-wrap:wrap;
+}
+.c-link {
+  font-size:9px; letter-spacing:3px; text-transform:uppercase;
+  color:var(--gray-5); text-decoration:none; transition:color .2s;
+  position:relative;
+}
+.c-link::after {
+  content:''; position:absolute; bottom:-3px; left:0;
+  width:0; height:1px; background:var(--black); transition:width .3s;
+}
+.c-link:hover { color:var(--black); }
+.c-link:hover::after { width:100%; }
+.contact-meta {
+  margin-top:32px; font-size:10px; letter-spacing:2px;
+  text-transform:uppercase; color:var(--gray-4);
+}
+
+/* ─── FOOTER ────────────────────────── */
+footer {
+  border-top:1px solid rgba(0,0,0,.07);
+  padding:28px 56px;
+  display:flex; justify-content:space-between; align-items:center;
+  background:var(--white);
+  font-size:9px; letter-spacing:2px; text-transform:uppercase; color:var(--gray-4);
+}
+
+/* ─── ANIMATIONS ─────────────────────── */
+.fade-up { opacity:0; transform:translateY(28px);
+  transition:opacity .75s cubic-bezier(.23,1,.32,1), transform .75s cubic-bezier(.23,1,.32,1); }
+.fade-up.vis { opacity:1; transform:none; }
+
+/* ─── RESPONSIVE ─────────────────────── */
+@media(max-width:900px){
+  nav{padding:18px 24px;}
+  .nav-links{gap:20px;}
+  section.wrap{padding:72px 24px;}
+  #hero{padding:0 24px;}
+  .hero-rule,.hero-rule2,.hero-aside{display:none;}
+  .about-grid{grid-template-columns:1fr;gap:48px;}
+  .skills-grid{grid-template-columns:1fr 1fr;}
+  .proj-grid{grid-template-columns:1fr;}
+  .proj-card.wide{grid-column:1;display:block;}
+  .edu-grid{grid-template-columns:1fr;}
+  .exp-item{grid-template-columns:1fr;gap:12px;}
+  footer{flex-direction:column;gap:10px;text-align:center;}
+}
+</style>
+</head>
+<body>
+
+<div class="cur" id="cur"></div>
+<div class="cur-ring" id="curR"></div>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">KV<span class="nav-badge">AWS SAA</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Stack</a></li>
+    <li><a href="#experience">Work</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-rule"></div>
+  <div class="hero-rule2"></div>
+  <div class="hero-cert-pill">AWS Certified Solutions Architect — Associate (SAA-C03)</div>
+  <div class="hero-eyebrow">Open to opportunities · Delhi, India</div>
+  <div class="hero-name fade-up">
+    KUNAL
+    <span>VERMA</span>
+  </div>
+  <p class="hero-title fade-up">
+    Full Stack Engineer · 4+ years building scalable<br/>
+    cloud-native systems across .NET, Angular & AWS.
+  </p>
+  <div class="hero-cta fade-up">
+    <a href="#projects" class="btn-dark">View Work</a>
+    <a href="#contact" class="btn-light">Get in Touch</a>
+  </div>
+  <div class="hero-aside">
+    <a href="mailto:KunalVerma465@gmail.com" class="hero-contact-item"><span class="icon">✉</span>KunalVerma465@gmail.com</a>
+    <a href="tel:+917982892132" class="hero-contact-item"><span class="icon">☏</span>+91 79828 92132</a>
+    <a href="#" class="hero-contact-item"><span class="icon">⌥</span>LinkedIn Profile</a>
+    <a href="#" class="hero-contact-item"><span class="icon">◈</span>GitHub Profile</a>
+  </div>
+  <div class="hero-scroll">Scroll to explore</div>
+  <div class="hero-bg-text">KV</div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track" id="mq"></div>
+</div>
+
+<!-- ABOUT -->
+<section id="about" class="wrap">
+  <div class="sec-header">
+    <span class="sec-num">01</span>
+    <div class="sec-line"></div>
+    <span class="sec-label">About</span>
+  </div>
+  <div class="about-grid">
+    <div>
+      <h2 class="about-h fade-up">
+        Building systems
+        <em>that last.</em>
+      </h2>
+      <div class="about-summary-box fade-up">
+        <p>"Full-stack engineer with 4+ years delivering scalable backend and web applications using .NET Core, React/Angular, AWS and Azure. Acts as the principal technical point of contact. Leads small teams, drives reliability, and ships secure, high-quality releases."</p>
+      </div>
+      <br/>
+      <p class="about-p fade-up">
+        I operate comfortably across every layer of the stack — from designing <strong>PostgreSQL schemas</strong> and building <strong>.NET Core microservices</strong>, to crafting reactive <strong>Angular</strong> frontends and deploying containerised workloads on <strong>Kubernetes & AWS EKS</strong>.
+      </p>
+      <p class="about-p fade-up">
+        Currently a <strong>Consultant (Asst. Manager) at Deloitte</strong>, where I serve as the primary technical liaison and have driven 200% improvement in event throughput via <strong>Apache Kafka</strong> restructuring.
+      </p>
+    </div>
+    <div>
+      <div class="stats-grid">
+        <div class="stat-box fade-up">
+          <div class="stat-n" data-t="4">0</div>
+          <div class="stat-l">Years Experience</div>
+        </div>
+        <div class="stat-box fade-up">
+          <div class="stat-n" data-t="5">0</div>
+          <div class="stat-l">Key Projects</div>
+        </div>
+        <div class="stat-box fade-up">
+          <div class="stat-n" data-t="3">0</div>
+          <div class="stat-l">Companies</div>
+        </div>
+        <div class="stat-box fade-up">
+          <div class="stat-n" data-t="20">0</div>
+          <div class="stat-l">Technologies</div>
+        </div>
+      </div>
+      <div class="cert-box fade-up">
+        <div class="cert-box-icon">★</div>
+        <div class="cert-box-text">
+          <div class="cert-box-title">AWS Certified</div>
+          <div class="cert-box-sub">Solutions Architect — Associate · SAA-C03</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="wrap">
+  <div class="sec-header">
+    <span class="sec-num">02</span>
+    <div class="sec-line"></div>
+    <span class="sec-label">Tech Stack</span>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-card fade-up" data-i="01">
+      <div class="skill-cat">Frontend</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Angular</span><span class="skill-tag">React</span>
+        <span class="skill-tag">React Native</span><span class="skill-tag">TypeScript</span>
+        <span class="skill-tag">Redux</span><span class="skill-tag">RxJS</span>
+        <span class="skill-tag">PrimeNG</span><span class="skill-tag">Material UI</span>
+        <span class="skill-tag">Tailwind</span><span class="skill-tag">Bootstrap</span>
+      </div>
+    </div>
+    <div class="skill-card fade-up" data-i="02">
+      <div class="skill-cat">Backend</div>
+      <div class="skill-tags">
+        <span class="skill-tag">.NET Core</span><span class="skill-tag">C#</span>
+        <span class="skill-tag">Web APIs</span><span class="skill-tag">Microservices</span>
+        <span class="skill-tag">Apache Kafka</span><span class="skill-tag">Node.js</span>
+        <span class="skill-tag">Express.js</span><span class="skill-tag">Python</span>
+        <span class="skill-tag">Java</span><span class="skill-tag">Spring Boot</span>
+      </div>
+    </div>
+    <div class="skill-card fade-up" data-i="03">
+      <div class="skill-cat">Databases</div>
+      <div class="skill-tags">
+        <span class="skill-tag">PostgreSQL</span><span class="skill-tag">SQL Server</span>
+        <span class="skill-tag">MySQL</span><span class="skill-tag">MongoDB</span>
+        <span class="skill-tag">Redis</span><span class="skill-tag">Query Optimisation</span>
+      </div>
+    </div>
+    <div class="skill-card fade-up" data-i="04">
+      <div class="skill-cat">Cloud — AWS</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Lambda</span><span class="skill-tag">S3</span>
+        <span class="skill-tag">EC2</span><span class="skill-tag">API Gateway</span>
+        <span class="skill-tag">Amplify</span><span class="skill-tag">CloudWatch</span>
+        <span class="skill-tag">EKS</span>
+      </div>
+    </div>
+    <div class="skill-card fade-up" data-i="05">
+      <div class="skill-cat">Cloud — Azure</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Azure Functions</span><span class="skill-tag">Azure DevOps</span>
+        <span class="skill-tag">Azure AI</span><span class="skill-tag">Virtual Machines</span>
+        <span class="skill-tag">IIS</span><span class="skill-tag">Ubuntu Servers</span>
+      </div>
+    </div>
+    <div class="skill-card fade-up" data-i="06">
+      <div class="skill-cat">DevOps & Tools</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Docker</span><span class="skill-tag">Kubernetes</span>
+        <span class="skill-tag">CI/CD</span><span class="skill-tag">Git</span>
+        <span class="skill-tag">GitLab</span><span class="skill-tag">Grafana</span>
+        <span class="skill-tag">Jira</span><span class="skill-tag">Confluence</span>
+        <span class="skill-tag">Webpack</span><span class="skill-tag">Vite</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="wrap">
+  <div class="sec-header">
+    <span class="sec-num">03</span>
+    <div class="sec-line"></div>
+    <span class="sec-label">Experience</span>
+  </div>
+
+  <div class="exp-item fade-up">
+    <div>
+      <div class="exp-y">Jul 2025 — Present</div>
+      <div class="exp-co">Deloitte</div>
+      <div class="exp-current">Current</div>
+    </div>
+    <div>
+      <div class="exp-role">Consultant — Asst. Manager<br/><small style="font-size:14px;color:var(--gray-5)">Full Stack Developer</small></div>
+      <ul class="exp-bullets">
+        <li>Primary technical liaison — principal point of contact for engineering decisions.</li>
+        <li>Implemented <strong>Apache Kafka</strong> and restructured critical services, improving event throughput by <strong>200%</strong>.</li>
+        <li>Optimised backend API performance by <strong>35%</strong> through code and query tuning.</li>
+        <li>Integrated <strong>AWS Lambda & S3</strong> for serverless processing and storage solutions.</li>
+        <li>Led work across .NET Core, Docker, Angular, and process optimisation initiatives.</li>
+      </ul>
+      <div class="exp-tags">
+        <span class="exp-tag">.NET Core</span><span class="exp-tag">Angular</span>
+        <span class="exp-tag">Apache Kafka</span><span class="exp-tag">AWS Lambda</span>
+        <span class="exp-tag">Docker</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="exp-item fade-up">
+    <div>
+      <div class="exp-y">Apr 2024 — Jul 2025</div>
+      <div class="exp-co">Dash Technologies</div>
+    </div>
+    <div>
+      <div class="exp-role">Software Engineer II<br/><small style="font-size:14px;color:var(--gray-5)">Full Stack Developer</small></div>
+      <ul class="exp-bullets">
+        <li>Built scalable <strong>microservices</strong> using .NET Core and React for seamless third-party integrations.</li>
+        <li>Implemented <strong>CI/CD pipelines</strong>, reducing deployment time by <strong>50%</strong>.</li>
+        <li>Optimised backend API performance by <strong>35%</strong> via query optimisation.</li>
+        <li>Integrated <strong>AWS Lambda & S3</strong> for serverless processing and file storage.</li>
+      </ul>
+      <div class="exp-tags">
+        <span class="exp-tag">React</span><span class="exp-tag">.NET Core</span>
+        <span class="exp-tag">Microservices</span><span class="exp-tag">AWS</span>
+        <span class="exp-tag">CI/CD</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="exp-item fade-up">
+    <div>
+      <div class="exp-y">Mar 2022 — Mar 2024</div>
+      <div class="exp-co">Hard Shell Technologies</div>
+    </div>
+    <div>
+      <div class="exp-role">Software Engineer<br/><small style="font-size:14px;color:var(--gray-5)">Full Stack Developer</small></div>
+      <ul class="exp-bullets">
+        <li>Built high-performance APIs for product management, improving request handling by <strong>40%</strong>.</li>
+        <li>Designed <strong>role-based authentication</strong> using JWT tokens.</li>
+        <li>Enhanced monitoring with logging and metrics, reducing downtime by <strong>20%</strong>.</li>
+        <li>Collaborated with front-end teams to deliver responsive web applications.</li>
+      </ul>
+      <div class="exp-tags">
+        <span class="exp-tag">JWT</span><span class="exp-tag">PostgreSQL</span>
+        <span class="exp-tag">Angular</span><span class="exp-tag">Git</span>
+        <span class="exp-tag">IIS</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="wrap">
+  <div class="sec-header">
+    <span class="sec-num">04</span>
+    <div class="sec-line"></div>
+    <span class="sec-label">Projects</span>
+  </div>
+  <div class="proj-grid">
+
+    <!-- Wide featured -->
+    <div class="proj-card wide fade-up">
+      <div>
+        <div class="proj-num">01</div>
+        <div class="proj-title">Genus Power — Head End System</div>
+        <p class="proj-desc">Re-designed the smart metering Head End System to improve performance and scalability for a large-scale energy utility. Integrated Smart Prepaid Meter, Smart VEE and Gen-Sim modules with real-time event streaming via Apache Kafka.</p>
+        <div class="proj-team">Team · <span>20 engineers</span></div>
+        <div class="proj-stack">
+          <span class="proj-stack-tag">Apache Kafka</span><span class="proj-stack-tag">Angular</span>
+          <span class="proj-stack-tag">PostgreSQL</span><span class="proj-stack-tag">.NET Core</span>
+          <span class="proj-stack-tag">AWS S3</span><span class="proj-stack-tag">AWS EC2</span>
+        </div>
+        <a href="#" class="proj-link">View Details</a>
+      </div>
+      <div style="padding-top:16px;">
+        <div style="background:var(--off);border:1px solid rgba(0,0,0,.07);padding:32px;font-family:var(--font-disp);font-size:60px;color:rgba(0,0,0,.06);text-align:center;letter-spacing:4px;min-width:180px;">⚡</div>
+      </div>
+    </div>
+
+    <div class="proj-card fade-up">
+      <div class="proj-num">02</div>
+      <div class="proj-title">Digital-Link — QR Tracking</div>
+      <p class="proj-desc">Platform for QR & barcode generation with global product tracking. Serverless architecture on AWS Lambda handles variable traffic with zero idle cost.</p>
+      <div class="proj-team">Team · <span>4 engineers</span></div>
+      <div class="proj-stack">
+        <span class="proj-stack-tag">React.js</span><span class="proj-stack-tag">PostgreSQL</span>
+        <span class="proj-stack-tag">AWS Lambda</span><span class="proj-stack-tag">S3</span><span class="proj-stack-tag">EC2</span>
+      </div>
+      <a href="#" class="proj-link">View Details</a>
+    </div>
+
+    <div class="proj-card fade-up">
+      <div class="proj-num">03</div>
+      <div class="proj-title">Take Home Ration — Logistics</div>
+      <p class="proj-desc">Scalable logistics platform for nationwide ration operations. Reduced waste by 25% using predictive analytics for demand forecasting.</p>
+      <div class="proj-team">Team · <span>6 engineers</span></div>
+      <div class="proj-stack">
+        <span class="proj-stack-tag">.NET Core</span><span class="proj-stack-tag">Angular</span>
+        <span class="proj-stack-tag">Python</span><span class="proj-stack-tag">PostgreSQL</span>
+      </div>
+      <a href="#" class="proj-link">View Details</a>
+    </div>
+
+    <div class="proj-card fade-up">
+      <div class="proj-num">04</div>
+      <div class="proj-title">Akums India — Production Mgmt</div>
+      <p class="proj-desc">Automated production processes across 42 manufacturing plants using Azure Functions. Scheduling tasks managed via Windows Scheduler and IIS integration.</p>
+      <div class="proj-team">Team · <span>8 engineers</span></div>
+      <div class="proj-stack">
+        <span class="proj-stack-tag">.NET Core</span><span class="proj-stack-tag">Azure Functions</span>
+        <span class="proj-stack-tag">SQL Server</span><span class="proj-stack-tag">IIS</span>
+      </div>
+      <a href="#" class="proj-link">View Details</a>
+    </div>
+
+    <div class="proj-card fade-up">
+      <div class="proj-num">05</div>
+      <div class="proj-title">Joberrdast — Job Portal</div>
+      <p class="proj-desc">End-to-end job portal built with Angular 15 and .NET Core Web API. APIs deployed on AWS Lambda with CloudWatch logging for observability.</p>
+      <div class="proj-team">Team · <span>6 engineers</span></div>
+      <div class="proj-stack">
+        <span class="proj-stack-tag">Angular 15</span><span class="proj-stack-tag">.NET Core</span>
+        <span class="proj-stack-tag">MySQL</span><span class="proj-stack-tag">AWS Lambda</span>
+        <span class="proj-stack-tag">CloudWatch</span>
+      </div>
+      <a href="#" class="proj-link">View Details</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education" class="wrap">
+  <div class="sec-header">
+    <span class="sec-num">05</span>
+    <div class="sec-line"></div>
+    <span class="sec-label">Education</span>
+  </div>
+  <div class="edu-grid">
+    <div class="edu-card fade-up">
+      <div class="edu-degree">Master of Computer Applications</div>
+      <div class="edu-school">Indira Gandhi National Open University · IGNOU</div>
+      <div class="edu-year">2021 — 2025</div>
+    </div>
+    <div class="edu-card fade-up">
+      <div class="edu-degree">Bachelor of Computer Applications</div>
+      <div class="edu-school">Indira Gandhi National Open University · IGNOU</div>
+      <div class="edu-year">2017 — 2021</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="wrap">
+  <div class="sec-header">
+    <span class="sec-num">06</span>
+    <div class="sec-line"></div>
+    <span class="sec-label">Contact</span>
+  </div>
+  <h2 class="contact-h fade-up">
+    LET'S
+    <span>BUILD</span>
+    TOGETHER
+  </h2>
+  <p class="contact-sub fade-up">Open to senior engineering roles, consulting work, and interesting technical challenges. Based in Delhi, India.</p>
+  <a href="mailto:KunalVerma465@gmail.com" class="contact-email fade-up">KunalVerma465@gmail.com</a>
+  <div class="contact-links fade-up">
+    <a href="tel:+917982892132" class="c-link">+91 79828 92132</a>
+    <a href="#" class="c-link">LinkedIn</a>
+    <a href="#" class="c-link">GitHub</a>
+    <a href="#" class="c-link">Azure DevOps</a>
+    <a href="#" class="c-link">Download CV</a>
+  </div>
+  <div class="contact-meta fade-up">Delhi, India · English & Hindi</div>
+</section>
+
+<footer>
+  <span>© 2026 Kunal Verma</span>
+  <span>Full Stack Engineer · AWS SAA-C03</span>
+  <span>Delhi, India</span>
+</footer>
+
+<script>
+// Cursor
+const cur = document.getElementById('cur');
+const curR = document.getElementById('curR');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});
+(function tick(){
+  cur.style.left=mx+'px'; cur.style.top=my+'px';
+  rx+=(mx-rx)*.1; ry+=(my-ry)*.1;
+  curR.style.left=rx+'px'; curR.style.top=ry+'px';
+  requestAnimationFrame(tick);
+})();
+document.querySelectorAll('a,button').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.style.transform='translate(-50%,-50%) scale(3)';curR.style.opacity='0';});
+  el.addEventListener('mouseleave',()=>{cur.style.transform='translate(-50%,-50%) scale(1)';curR.style.opacity='1';});
+});
+
+// Marquee
+const skills=['Angular','.NET Core','React','PostgreSQL','Docker','Kubernetes','AWS','Azure','Apache Kafka','Python','TypeScript','Git','CI/CD','SQL Server','MongoDB','Node.js'];
+const mq=document.getElementById('mq');
+[...skills,...skills].forEach((s,i,a)=>{
+  const el=document.createElement('span');el.textContent=s;mq.appendChild(el);
+  if(i<a.length-1){const d=document.createElement('span');d.className='dot';d.textContent='·';mq.appendChild(d);}
+});
+
+// Fade up
+const io=new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{
+    if(e.isIntersecting){setTimeout(()=>e.target.classList.add('vis'),i*70);io.unobserve(e.target);}
+  });
+},{threshold:.08});
+document.querySelectorAll('.fade-up').forEach(el=>io.observe(el));
+
+// Count up
+const nio=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const el=e.target,target=+el.dataset.t,step=target/40;
+      let v=0;const t=setInterval(()=>{v+=step;if(v>=target){el.textContent=target+'+';clearInterval(t);}else{el.textContent=Math.floor(v);}},28);
+      nio.unobserve(el);
+    }
+  });
+},{threshold:.5});
+document.querySelectorAll('[data-t]').forEach(el=>nio.observe(el));
+
+// Active nav
+const navAs=document.querySelectorAll('.nav-links a');
+const secs=[...document.querySelectorAll('section[id]')];
+window.addEventListener('scroll',()=>{
+  let cur='';
+  secs.forEach(s=>{if(window.scrollY>=s.offsetTop-220)cur=s.id;});
+  navAs.forEach(a=>{a.style.color=a.getAttribute('href')==='#'+cur?'var(--black)':'';});
+});
+</script>
+</body>
+</html>
